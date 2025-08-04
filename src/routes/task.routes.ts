@@ -1,12 +1,12 @@
 import express from 'express';
 import { body, param, query } from 'express-validator';
 import * as taskController from '../controllers/task.controller';
-import auth from '../middleware/auth.middleware';
+import { requireAuth } from '../middleware/auth.middleware';
 
 const router = express.Router();
 
 // Apply authentication middleware to all routes
-router.use(auth);
+router.use(requireAuth);
 
 /**
  * @swagger

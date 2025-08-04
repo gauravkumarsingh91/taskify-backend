@@ -60,8 +60,9 @@ router.post(
  * @swagger
  * /auth/login:
  *   post:
- *     summary: Authenticate user and return JWT
+ *     summary: Login user
  *     tags: [Auth]
+ *     description: Sets access and refresh tokens as HTTP-only cookies.
  *     requestBody:
  *       required: true
  *       content:
@@ -79,7 +80,12 @@ router.post(
  *                 type: string
  *     responses:
  *       200:
- *         description: Authentication successful, returns JWT token
+ *         description: Login successful, tokens set in cookies
+ *         headers:
+ *           Set-Cookie:
+ *             schema:
+ *               type: string
+ *               example: token=adasdadsd; Path=/api/auth/refresh-token; HttpOnly
  *       401:
  *         description: Invalid credentials
  */
@@ -91,5 +97,42 @@ router.post(
   ],
   authController.login
 );
+
+
+/**
+ * @swagger
+ * /auth/refresh-token:
+ *   post:
+ *     summary: Refresh access token
+ *     tags: [Auth]
+ *     description: Generates new tokens if refresh token is valid and sets them as cookies.
+ *     responses:
+ *       204:
+ *         description: Tokens refreshed successfully
+ *         headers:
+ *           Set-Cookie:
+ *             schema:
+ *               type: string
+ *               example: toekkn=adasdadsd; Path=/api/auth/refresh-token; HttpOnly
+ *       401:
+ *         description: No refresh token provided
+ *       403:
+ *         description: Invalid or expired refresh token
+ */
+router.post('/refresh-token', authController.refreshToken);
+
+
+/**
+ * @swagger
+ * /auth/logout:
+ *   post:
+ *     summary: Logout user
+ *     description: Clears access and refresh tokens from cookies and invalidates the refresh token in DB.
+ *     tags: [Auth]
+ *     responses:
+ *       204:
+ *         description: Successfully logged out
+ */
+router.post('/logout', authController.logout);
 
 export default router;

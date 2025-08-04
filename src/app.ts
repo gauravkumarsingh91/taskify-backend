@@ -3,6 +3,7 @@ import http from 'http';
 import { Server as SocketIOServer } from 'socket.io';
 import cors from 'cors';
 import bodyParser from 'body-parser';
+import cookieParser from 'cookie-parser';
 import taskRoutes from './routes/task.routes';
 import authRoutes from './routes/auth.routes';
 import errorHandler from './middleware/error.middleware';
@@ -48,6 +49,7 @@ app.use(cors(options));
 app.use('/api/', apiLimiter);
 app.use(helmet());
 app.use(bodyParser.json());
+app.use(cookieParser());
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec)); // Now can refer this url http://localhost:5000/api/docs for api doc
 app.set('io', io);
 
